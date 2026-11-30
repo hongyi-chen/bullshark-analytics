@@ -58,7 +58,7 @@ export default function ClubKmCard({
               tick={{ fontSize: 12, fill: "rgba(231,237,246,0.7)" }}
               width={34}
             />
-            <Tooltip content={<ChartTooltip metricLabel="Club km" />} />
+            <Tooltip content={<ChartTooltip labelName="Period" metricLabel="Club km" />} />
             <Line
               type="monotone"
               dataKey="km"

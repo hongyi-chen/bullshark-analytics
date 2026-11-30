@@ -9,6 +9,8 @@ interface WeekSelectorProps {
 export default function WeekSelector({ selectedWeek, onWeekChange }: WeekSelectorProps) {
   const weekDate = parseISO(selectedWeek);
   const weekLabel = format(weekDate, 'MMM d, yyyy');
+  const prevWeekLabel = format(subWeeks(weekDate, 1), 'MMM d, yyyy');
+  const nextWeekLabel = format(addWeeks(weekDate, 1), 'MMM d, yyyy');
 
   const handlePrevious = () => {
     const prev = subWeeks(weekDate, 1);
@@ -19,7 +21,6 @@ export default function WeekSelector({ selectedWeek, onWeekChange }: WeekSelecto
     const next = addWeeks(weekDate, 1);
     const now = startOfWeek(new Date(), { weekStartsOn: 1 });
 
-    // Don't allow future weeks
     if (isAfter(next, now)) return;
 
     onWeekChange(format(next, 'yyyy-MM-dd'));
@@ -31,22 +32,28 @@ export default function WeekSelector({ selectedWeek, onWeekChange }: WeekSelecto
   );
 
   return (
-    <div className={css.card}>
+    <nav className={css.card} aria-label="Week navigation">
       <div className={css.group}>
-        <span className={css.label}>Week Selection</span>
-        <div className={css.pillRow}>
+        <span className={css.label} id="week-selector-label">Week Selection</span>
+        <div className={css.pillRow} role="group" aria-labelledby="week-selector-label">
           <button
             className={css.pill}
             onClick={handlePrevious}
             type="button"
+            aria-label={`Go to previous week: ${prevWeekLabel}`}
           >
-            ← Previous Week
+            <span aria-hidden="true">←</span> Previous Week
           </button>
-          <div style={{
-            padding: '8px 16px',
-            fontWeight: 600,
-            color: 'var(--text)'
-          }}>
+          <div
+            style={{
+              padding: '8px 16px',
+              fontWeight: 600,
+              color: 'var(--text)'
+            }}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Week of {weekLabel}
           </div>
           <button
@@ -54,12 +61,18 @@ export default function WeekSelector({ selectedWeek, onWeekChange }: WeekSelecto
             onClick={handleNext}
             type="button"
             disabled={isCurrentWeek}
+            aria-disabled={isCurrentWeek}
+            aria-label={
+              isCurrentWeek
+                ? "Next week (unavailable, this is the current week)"
+                : `Go to next week: ${nextWeekLabel}`
+            }
             style={{ opacity: isCurrentWeek ? 0.5 : 1, cursor: isCurrentWeek ? 'not-allowed' : 'pointer' }}
           >
-            Next Week →
+            Next Week <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }

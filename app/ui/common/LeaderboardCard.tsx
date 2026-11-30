@@ -48,15 +48,18 @@ interface EventChipProps {
 }
 
 function EventChip({ event }: EventChipProps) {
+  const fullLabel = event === "half" ? "Half Marathon" : "Full Marathon";
   return (
     <span
       className={clsx(
         css.eventChip,
         event === "half" ? css.eventChipHalf : css.eventChipFull
       )}
-      data-tooltip={event === "half" ? "Half Marathon" : "Full Marathon"}
+      title={fullLabel}
+      aria-label={fullLabel}
+      role="status"
     >
-      {event}
+      <span aria-hidden="true">{event}</span>
     </span>
   );
 }
@@ -69,26 +72,31 @@ function StatusChip({ status }: StatusChipProps) {
   const config = {
     today: {
       label: "ran today",
-      tooltip: "Ran today",
+      fullLabel: "Ran today",
       className: css.statusChipToday,
     },
     recent: {
       label: "recent",
-      tooltip: "Last run within the past 3 days",
+      fullLabel: "Last run within the past 3 days",
       className: css.statusChipRecent,
     },
     inactive: {
       label: "inactive",
-      tooltip: "No runs in the past 4+ days",
+      fullLabel: "No runs in the past 4+ days",
       className: css.statusChipInactive,
     },
   };
 
-  const { label, tooltip, className } = config[status];
+  const { label, fullLabel, className } = config[status];
 
   return (
-    <span className={clsx(css.statusChip, className)} data-tooltip={tooltip}>
-      {label}
+    <span
+      className={clsx(css.statusChip, className)}
+      title={fullLabel}
+      aria-label={fullLabel}
+      role="status"
+    >
+      <span aria-hidden="true">{label}</span>
     </span>
   );
 }
@@ -98,15 +106,18 @@ interface TeamChipProps {
 }
 
 function TeamChip({ team }: TeamChipProps) {
+  const fullLabel = team === "bulls" ? "Team Bulls" : "Team Sharks";
   return (
     <span
       className={clsx(
         css.teamChip,
         team === "bulls" ? css.teamChipBulls : css.teamChipSharks
       )}
-      data-tooltip={team === "bulls" ? "Bulls" : "Sharks"}
+      title={fullLabel}
+      aria-label={fullLabel}
+      role="status"
     >
-      {team}
+      <span aria-hidden="true">{team}</span>
     </span>
   );
 }
