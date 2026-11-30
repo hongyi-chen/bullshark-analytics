@@ -77,6 +77,7 @@ export default function LatestRunsCard({
                 background: getAthleteEmojiAndBackground(run.athleteName)
                   .background,
               }}
+              aria-hidden="true"
             >
               {getAthleteEmojiAndBackground(run.athleteName).emoji}
             </div>
