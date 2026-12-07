@@ -73,7 +73,7 @@ export default function DashboardView() {
   }, [stats?.lastFetchedAt, setLastUpdatedText]);
 
   return (
-    <>
+    <section aria-label="Dashboard">
       <Filters
         aggregation={aggregation}
         minRuns={minRuns}
@@ -84,9 +84,13 @@ export default function DashboardView() {
       />
       <Divider size={16} />
 
+      <div aria-live="polite" aria-atomic="true" className="visually-hidden">
+        {loading ? "Loading dashboard data..." : "Dashboard data loaded"}
+      </div>
+
       {err != null ? <ErrorCard errorMessage={err} /> : null}
 
-      <div className="row" style={{ opacity: loading ? 0.7 : 1 }}>
+      <div className="row" style={{ opacity: loading ? 0.7 : 1 }} aria-busy={loading}>
         <LeaderboardCard
           title="Top athletes"
           subtitle={`By total distance (this ${timeFilter})`}
@@ -128,6 +132,6 @@ export default function DashboardView() {
       <Divider size={12} />
 
       <LatestRunsCard activities={activities} loading={loading} />
-    </>
+    </section>
   );
 }

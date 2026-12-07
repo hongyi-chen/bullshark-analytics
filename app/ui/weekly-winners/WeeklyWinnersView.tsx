@@ -39,7 +39,7 @@ export default function WeeklyWinnersView() {
   }, [setTimeFilter]);
 
   return (
-    <>
+    <section aria-label="Weekly winners">
       <WeekSelector
         selectedWeek={selectedWeek}
         onWeekChange={setSelectedWeek}
@@ -52,6 +52,6 @@ export default function WeeklyWinnersView() {
           timeseries: timeseries,
         }}
       />
-    </>
+    </section>
   );
 }

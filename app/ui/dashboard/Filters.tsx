@@ -19,8 +19,8 @@ export default function Filters({
   timeFilter,
 }: FiltersProps) {
   return (
-    <div className={css.card}>
-      <FilterGroup title="Time Period">
+    <div className={css.card} role="group" aria-label="Dashboard filters">
+      <FilterGroup title="Time Period" id="time-period-filter">
         <button
           className={css.pill}
           aria-pressed={timeFilter === "week"}
@@ -39,9 +39,9 @@ export default function Filters({
         </button>
       </FilterGroup>
 
-      <div className={css.divider} />
+      <div className={css.divider} role="separator" aria-hidden="true" />
 
-      <FilterGroup title="Chart View">
+      <FilterGroup title="Chart View" id="chart-view-filter">
         {(["daily", "weekly"] as const).map((agg) => (
           <button
             key={agg}
@@ -55,9 +55,9 @@ export default function Filters({
         ))}
       </FilterGroup>
 
-      <div className={css.divider} />
+      <div className={css.divider} role="separator" aria-hidden="true" />
 
-      <FilterGroup title="Min Runs">
+      <FilterGroup title="Min Runs" id="min-runs-filter">
         {[0, 3, 5, 10].map((m) => (
           <button
             key={m}
@@ -76,12 +76,14 @@ export default function Filters({
 
 interface FilterGroupProps extends React.PropsWithChildren {
   title: string;
+  id: string;
 }
 
-function FilterGroup({ children, title }: FilterGroupProps) {
+function FilterGroup({ children, title, id }: FilterGroupProps) {
+  const labelId = `${id}-label`;
   return (
-    <div className={css.group}>
-      <span className={css.label}>{title}</span>
+    <div className={css.group} role="group" aria-labelledby={labelId}>
+      <span id={labelId} className={css.label}>{title}</span>
       <div className={css.pillRow}>{children}</div>
     </div>
   );

@@ -58,15 +58,19 @@ export default function TrainingView() {
   }, [athletesTrainingData, searchQuery, eventFilter, teamFilter]);
 
   return (
-    <>
-      {/* Search and Filters - Separate Row */}
+    <section aria-label="Training volume">
+      <div aria-live="polite" aria-atomic="true" className="visually-hidden">
+        {loading.athletesTrainingData ? "Loading training data..." : "Training data loaded"}
+      </div>
       <div className={css.card}>
         <div className={css.group}>
-          <span className={css.label}>Search Athletes</span>
+          <label htmlFor="athlete-search" className={css.label}>Search Athletes</label>
           <SearchBar
+            id="athlete-search"
             value={searchQuery}
             onChange={setSearchQuery}
             placeholder="Type athlete name..."
+            aria-label="Search athletes by name"
           />
         </div>
 
@@ -147,12 +151,12 @@ export default function TrainingView() {
         </Card>
       ) : null}
 
-      <div style={{ opacity: loading.athletesTrainingData ? 0.7 : 1 }}>
+      <div style={{ opacity: loading.athletesTrainingData ? 0.7 : 1 }} aria-busy={loading.athletesTrainingData}>
         <TrainingChartCard
           athletes={filteredAthletes}
           loading={loading.athletesTrainingData}
         />
       </div>
-    </>
+    </section>
   );
 }
