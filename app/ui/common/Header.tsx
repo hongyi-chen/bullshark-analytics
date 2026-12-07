@@ -4,64 +4,76 @@ import { useAtom } from "jotai";
 import { activeTabState, lastUpdatedTextState } from "@/lib/state/atoms";
 import css from "./Header.module.scss";
 
+type TabValue = 'dashboard' | 'teams' | 'training' | 'injury' | 'weekly-winners';
+
+interface NavButtonProps {
+  label: string;
+  value: TabValue;
+  activeTab: TabValue;
+  onClick: (value: TabValue) => void;
+}
+
+function NavButton({ label, value, activeTab, onClick }: NavButtonProps) {
+  const isActive = activeTab === value;
+  return (
+    <button
+      className={`${css.navPill} ${isActive ? css.navPillActive : ""}`}
+      aria-current={isActive ? "page" : undefined}
+      onClick={() => onClick(value)}
+      type="button"
+    >
+      {label}
+    </button>
+  );
+}
+
 export default function Header() {
   const [activeTab, setActiveTab] = useAtom(activeTabState);
   const [lastUpdatedText] = useAtom(lastUpdatedTextState);
+
   return (
     <header className={css.header}>
       <div className={css.main}>
-        <h1 className={css.h1}>Bullshark Analytics 🦈</h1>
+        <h1 className={css.h1}>
+          Bullshark Analytics{" "}
+          <span role="img" aria-label="shark">🦈</span>
+        </h1>
         <div className={css.subtitleContainer}>
-          <p className={css.subtitle}>{lastUpdatedText}</p>
+          <p className={css.subtitle} aria-live="polite">{lastUpdatedText}</p>
         </div>
       </div>
-      <nav className={css.actions} aria-label="Primary">
-        <div className={css.navGroup} role="tablist" aria-label="Views">
-          <button
-            className={`${css.navPill} ${activeTab === "dashboard" ? css.navPillActive : ""}`}
-            aria-current={activeTab === "dashboard" ? "page" : undefined}
-            onClick={() => setActiveTab('dashboard')}
-            role="tab"
-            type="button"
-          >
-            Dashboard
-          </button>
-          <button
-            className={`${css.navPill} ${activeTab === "teams" ? css.navPillActive : ""}`}
-            aria-current={activeTab === "teams" ? "page" : undefined}
-            onClick={() => setActiveTab('teams')}
-            role="tab"
-            type="button"
-          >
-            Teams
-          </button>
-          <button
-            className={`${css.navPill} ${activeTab === "training" ? css.navPillActive : ""}`}
-            aria-current={activeTab === "training" ? "page" : undefined}
-            onClick={() => setActiveTab('training')}
-            role="tab"
-            type="button"
-          >
-            Training Volume
-          </button>
-          <button
-            className={`${css.navPill} ${activeTab === "injury" ? css.navPillActive : ""}`}
-            aria-current={activeTab === "injury" ? "page" : undefined}
-            onClick={() => setActiveTab('injury')}
-            role="tab"
-            type="button"
-          >
-            Injury Insights (Beta)
-          </button>
-          <button
-            className={`${css.navPill} ${activeTab === "weekly-winners" ? css.navPillActive : ""}`}
-            aria-current={activeTab === "weekly-winners" ? "page" : undefined}
-            onClick={() => setActiveTab('weekly-winners')}
-            role="tab"
-            type="button"
-          >
-            Weekly Winners
-          </button>
+      <nav className={css.actions} aria-label="Main navigation">
+        <div className={css.navGroup}>
+          <NavButton
+            label="Dashboard"
+            value="dashboard"
+            activeTab={activeTab}
+            onClick={setActiveTab}
+          />
+          <NavButton
+            label="Teams"
+            value="teams"
+            activeTab={activeTab}
+            onClick={setActiveTab}
+          />
+          <NavButton
+            label="Training Volume"
+            value="training"
+            activeTab={activeTab}
+            onClick={setActiveTab}
+          />
+          <NavButton
+            label="Injury Insights (Beta)"
+            value="injury"
+            activeTab={activeTab}
+            onClick={setActiveTab}
+          />
+          <NavButton
+            label="Weekly Winners"
+            value="weekly-winners"
+            activeTab={activeTab}
+            onClick={setActiveTab}
+          />
         </div>
       </nav>
     </header>

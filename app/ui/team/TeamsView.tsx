@@ -277,7 +277,10 @@ export default function TeamsView() {
   }, [stats?.lastFetchedAt, setLastUpdatedText]);
 
   return (
-    <>
+    <section aria-label="Teams performance">
+      <div aria-live="polite" aria-atomic="true" className="visually-hidden">
+        {loading ? "Loading team data..." : "Team data loaded"}
+      </div>
       <div className={css.card}>
         <div className={css.group}>
           <span className={css.label}>View</span>
@@ -381,6 +384,6 @@ export default function TeamsView() {
       </div>
 
       <Divider size={12} />
-    </>
+    </section>
   );
 }

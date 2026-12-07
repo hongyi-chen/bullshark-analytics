@@ -55,17 +55,24 @@ export default function InjuryInsightsView() {
   }, [selectedAthlete]);
 
   return (
-    <>
+    <section aria-label="Injury insights">
+      <div aria-live="polite" aria-atomic="true" className="visually-hidden">
+        {loading.athletesTrainingData ? "Loading injury insights data..." : "Injury insights data loaded"}
+      </div>
       <DisclaimerCard />
 
       <Divider size={16} />
 
       <Card>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>
+          <label
+            htmlFor="injury-athlete-selector"
+            style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}
+          >
             Select Athlete
           </label>
           <AthleteSelector
+            id="injury-athlete-selector"
             athletes={athletesTrainingData}
             selectedAthleteId={selectedAthleteId}
             onSelectAthlete={setSelectedAthleteId}
@@ -109,6 +116,6 @@ export default function InjuryInsightsView() {
           </div>
         </Card>
       )}
-    </>
+    </section>
   );
 }
