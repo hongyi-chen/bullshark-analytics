@@ -46,7 +46,7 @@ export default function AthleteSelector({
 
   useEffect(() => {
     setHighlightedIndex(-1);
-  }, [filteredAthletes.length]);
+  }, [searchTerm]);
 
   const handleInputChange = (value: string) => {
     setSearchTerm(value);
@@ -94,14 +94,6 @@ export default function AthleteSelector({
         e.preventDefault();
         setIsOpen(false);
         setHighlightedIndex(-1);
-        break;
-      case 'Home':
-        e.preventDefault();
-        setHighlightedIndex(0);
-        break;
-      case 'End':
-        e.preventDefault();
-        setHighlightedIndex(filteredAthletes.length - 1);
         break;
     }
   }, [isOpen, highlightedIndex, filteredAthletes, handleSelectAthlete]);

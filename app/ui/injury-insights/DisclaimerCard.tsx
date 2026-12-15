@@ -4,7 +4,7 @@ import css from './DisclaimerCard.module.scss';
 export default function DisclaimerCard() {
   return (
     <Card className={css.disclaimerCard}>
-      <div className={css.content} role="alert" aria-labelledby="disclaimer-title">
+      <aside className={css.content} aria-labelledby="disclaimer-title">
         <div className={css.iconContainer} aria-hidden="true">
           <svg
             className={css.icon}
@@ -38,7 +38,7 @@ export default function DisclaimerCard() {
             This is not medical advice. Do your own research, talk to professionals, listen to your body, etc.
           </p>
         </div>
-      </div>
+      </aside>
     </Card>
   );
 }
