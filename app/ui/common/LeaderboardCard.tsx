@@ -56,9 +56,9 @@ function EventChip({ event }: EventChipProps) {
         event === "half" ? css.eventChipHalf : css.eventChipFull
       )}
       data-tooltip={label}
-      aria-label={label}
     >
-      {event}
+      <span className="visually-hidden">{label}</span>
+      <span aria-hidden="true">{event}</span>
     </span>
   );
 }
@@ -92,9 +92,9 @@ function StatusChip({ status }: StatusChipProps) {
     <span
       className={clsx(css.statusChip, className)}
       data-tooltip={tooltip}
-      aria-label={tooltip}
     >
-      {label}
+      <span className="visually-hidden">{tooltip}</span>
+      <span aria-hidden="true">{label}</span>
     </span>
   );
 }
@@ -112,9 +112,9 @@ function TeamChip({ team }: TeamChipProps) {
         team === "bulls" ? css.teamChipBulls : css.teamChipSharks
       )}
       data-tooltip={label}
-      aria-label={label}
     >
-      {team}
+      <span className="visually-hidden">{label}</span>
+      <span aria-hidden="true">{team}</span>
     </span>
   );
 }
