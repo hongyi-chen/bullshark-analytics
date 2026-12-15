@@ -1,13 +1,14 @@
 import { atom } from 'jotai';
 import { TimeFilter, TeamStatsData } from '@/lib/types/dashboard';
 import { ServerActivity } from '@/lib/server-api';
-import { Athlete, AthleteWithTrainingData } from '@/app/ui/types';
+import { Athlete, AthleteWithTrainingData, Aggregation } from '@/app/ui/types';
 import { startOfWeek, format } from 'date-fns';
 
 export const timeFilterState = atom<TimeFilter>('week');
 
 // Active tab state for SPA navigation
-export const activeTabState = atom<'dashboard' | 'teams' | 'training' | 'injury' | 'weekly-winners'>('dashboard');
+export type TabId = 'dashboard' | 'teams' | 'training' | 'injury' | 'weekly-winners';
+export const activeTabState = atom<TabId>('dashboard');
 
 // Weekly Winners tab state - selected week (ISO date string of Monday)
 export const weeklyWinnersWeekState = atom<string>(
@@ -18,7 +19,6 @@ export const weeklyWinnersWeekState = atom<string>(
 export const lastUpdatedTextState = atom<string>('');
 
 // Dashboard-specific filters (moved from local state for persistence)
-export type Aggregation = 'daily' | 'weekly';
 export const dashboardAggregationState = atom<Aggregation>('daily');
 export const dashboardMinRunsState = atom<number>(0);
 

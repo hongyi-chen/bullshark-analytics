@@ -42,9 +42,19 @@
     transition: all 0.15s ease;
 }
 
-.pill:hover {
+.pill:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text);
+}
+
+.pill:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.pill:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
   
 .pill[aria-pressed='true'] {
