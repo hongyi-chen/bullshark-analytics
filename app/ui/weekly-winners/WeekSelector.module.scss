@@ -1,0 +1,10 @@
+.weekDisplay {
+  padding: 8px 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

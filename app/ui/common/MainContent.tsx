@@ -7,13 +7,30 @@ import TeamsView from "../team/TeamsView";
 import TrainingView from "../training/TrainingView";
 import InjuryInsightsView from "../injury-insights/InjuryInsightsView";
 import WeeklyWinnersView from "../weekly-winners/WeeklyWinnersView";
+import ErrorBoundary from "./ErrorBoundary";
+
+const VIEWS = {
+  dashboard: DashboardView,
+  teams: TeamsView,
+  training: TrainingView,
+  injury: InjuryInsightsView,
+  'weekly-winners': WeeklyWinnersView,
+} as const;
 
 export default function MainContent() {
   const [activeTab] = useAtom(activeTabState);
+  const ViewComponent = VIEWS[activeTab];
 
-  if (activeTab === "dashboard") return <DashboardView />;
-  if (activeTab === "teams") return <TeamsView />;
-  if (activeTab === "injury") return <InjuryInsightsView />;
-  if (activeTab === "weekly-winners") return <WeeklyWinnersView />;
-  return <TrainingView />;
+  return (
+    <div
+      role="tabpanel"
+      id={`panel-${activeTab}`}
+      aria-labelledby={`tab-${activeTab}`}
+      tabIndex={0}
+    >
+      <ErrorBoundary resetKey={activeTab}>
+        <ViewComponent />
+      </ErrorBoundary>
+    </div>
+  );
 }

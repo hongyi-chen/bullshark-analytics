@@ -43,7 +43,10 @@ export default function ClubKmCard({
         </>
       }
     >
-      <div className="flexFill">
+      <div 
+        className="flexFill"
+        aria-label={`Club kilometers ${aggregation === "daily" ? "per day" : "per week"} for this ${timeFilter}. Total: ${fmtKm(totalKm)} kilometers.`}
+      >
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={chartData}
