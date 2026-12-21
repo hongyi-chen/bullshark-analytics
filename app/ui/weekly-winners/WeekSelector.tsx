@@ -1,5 +1,6 @@
 import { format, parseISO, addWeeks, subWeeks, startOfWeek, isAfter } from 'date-fns';
 import css from '../dashboard/Filters.module.scss';
+import weekSelectorCss from './WeekSelector.module.scss';
 
 interface WeekSelectorProps {
   selectedWeek: string;
@@ -19,7 +20,6 @@ export default function WeekSelector({ selectedWeek, onWeekChange }: WeekSelecto
     const next = addWeeks(weekDate, 1);
     const now = startOfWeek(new Date(), { weekStartsOn: 1 });
 
-    // Don't allow future weeks
     if (isAfter(next, now)) return;
 
     onWeekChange(format(next, 'yyyy-MM-dd'));
@@ -31,35 +31,36 @@ export default function WeekSelector({ selectedWeek, onWeekChange }: WeekSelecto
   );
 
   return (
-    <div className={css.card}>
+    <nav className={css.card} aria-label="Week navigation">
       <div className={css.group}>
-        <span className={css.label}>Week Selection</span>
-        <div className={css.pillRow}>
+        <span className={css.label} id="week-selection-label">Week Selection</span>
+        <div className={css.pillRow} role="group" aria-labelledby="week-selection-label">
           <button
             className={css.pill}
             onClick={handlePrevious}
             type="button"
+            aria-label="Go to previous week"
           >
             ← Previous Week
           </button>
-          <div style={{
-            padding: '8px 16px',
-            fontWeight: 600,
-            color: 'var(--text)'
-          }}>
+          <div 
+            className={weekSelectorCss.weekDisplay}
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Week of {weekLabel}
           </div>
           <button
-            className={css.pill}
+            className={`${css.pill} ${isCurrentWeek ? weekSelectorCss.disabled : ''}`}
             onClick={handleNext}
             type="button"
             disabled={isCurrentWeek}
-            style={{ opacity: isCurrentWeek ? 0.5 : 1, cursor: isCurrentWeek ? 'not-allowed' : 'pointer' }}
+            aria-label={isCurrentWeek ? 'Cannot go to next week (current week selected)' : 'Go to next week'}
           >
             Next Week →
           </button>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }
