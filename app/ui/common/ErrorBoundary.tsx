@@ -7,6 +7,7 @@ import css from "./ErrorBoundary.module.scss";
 interface Props {
   children: ReactNode;
   fallback?: ReactNode;
+  resetKey?: string;
 }
 
 interface State {
@@ -22,6 +23,12 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   static getDerivedStateFromError(error: Error): State {
     return { hasError: true, error };
+  }
+
+  componentDidUpdate(prevProps: Props) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null });
+    }
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -40,7 +47,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
       return (
         <Card className={css.errorCard}>
-          <div className={css.content}>
+          <div className={css.content} role="alert" aria-live="assertive">
             <div className={css.iconContainer}>
               <svg
                 className={css.icon}

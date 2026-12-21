@@ -7,6 +7,7 @@ import TeamsView from "../team/TeamsView";
 import TrainingView from "../training/TrainingView";
 import InjuryInsightsView from "../injury-insights/InjuryInsightsView";
 import WeeklyWinnersView from "../weekly-winners/WeeklyWinnersView";
+import ErrorBoundary from "./ErrorBoundary";
 
 const VIEWS = {
   dashboard: DashboardView,
@@ -27,7 +28,9 @@ export default function MainContent() {
       aria-labelledby={`tab-${activeTab}`}
       tabIndex={0}
     >
-      <ViewComponent />
+      <ErrorBoundary resetKey={activeTab}>
+        <ViewComponent />
+      </ErrorBoundary>
     </div>
   );
 }

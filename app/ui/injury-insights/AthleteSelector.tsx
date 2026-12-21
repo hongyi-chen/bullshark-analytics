@@ -71,9 +71,16 @@ export default function AthleteSelector({
     setIsOpen(true);
   };
 
-  const handleKeyDown = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
-    if (!isOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter')) {
+  const handleInputClick = () => {
+    if (!isOpen) {
       setIsOpen(true);
+    }
+  };
+
+  const handleKeyDown = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
+    if (!isOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      setIsOpen(true);
+      setHighlightedIndex(0);
       event.preventDefault();
       return;
     }
@@ -93,6 +100,10 @@ export default function AthleteSelector({
         event.preventDefault();
         if (highlightedIndex >= 0 && highlightedIndex < filteredAthletes.length) {
           handleSelectAthlete(filteredAthletes[highlightedIndex]);
+        } else if (filteredAthletes.length === 1) {
+          handleSelectAthlete(filteredAthletes[0]);
+        } else if (filteredAthletes.length > 0 && highlightedIndex === -1) {
+          setHighlightedIndex(0);
         }
         break;
       case 'Escape':
@@ -101,13 +112,13 @@ export default function AthleteSelector({
         setHighlightedIndex(-1);
         break;
       case 'Home':
-        if (isOpen && filteredAthletes.length > 0) {
+        if (isOpen && highlightedIndex >= 0 && filteredAthletes.length > 0) {
           event.preventDefault();
           setHighlightedIndex(0);
         }
         break;
       case 'End':
-        if (isOpen && filteredAthletes.length > 0) {
+        if (isOpen && highlightedIndex >= 0 && filteredAthletes.length > 0) {
           event.preventDefault();
           setHighlightedIndex(filteredAthletes.length - 1);
         }
@@ -128,6 +139,7 @@ export default function AthleteSelector({
         value={displayValue}
         onChange={(e) => handleInputChange(e.target.value)}
         onFocus={handleInputFocus}
+        onClick={handleInputClick}
         onKeyDown={handleKeyDown}
         role="combobox"
         aria-expanded={isOpen}
