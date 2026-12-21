@@ -78,9 +78,11 @@ export default function AthleteSelector({
   };
 
   const handleKeyDown = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
-    if (!isOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+    if (!isOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter')) {
       setIsOpen(true);
-      setHighlightedIndex(0);
+      if (filteredAthletes.length > 0) {
+        setHighlightedIndex(0);
+      }
       event.preventDefault();
       return;
     }
@@ -88,22 +90,22 @@ export default function AthleteSelector({
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
-        setHighlightedIndex(prev => 
-          prev < filteredAthletes.length - 1 ? prev + 1 : prev
-        );
+        if (filteredAthletes.length > 0) {
+          setHighlightedIndex(prev => 
+            prev < filteredAthletes.length - 1 ? prev + 1 : prev
+          );
+        }
         break;
       case 'ArrowUp':
         event.preventDefault();
-        setHighlightedIndex(prev => (prev > 0 ? prev - 1 : prev));
+        if (filteredAthletes.length > 0) {
+          setHighlightedIndex(prev => (prev > 0 ? prev - 1 : prev));
+        }
         break;
       case 'Enter':
         event.preventDefault();
         if (highlightedIndex >= 0 && highlightedIndex < filteredAthletes.length) {
           handleSelectAthlete(filteredAthletes[highlightedIndex]);
-        } else if (filteredAthletes.length === 1) {
-          handleSelectAthlete(filteredAthletes[0]);
-        } else if (filteredAthletes.length > 0 && highlightedIndex === -1) {
-          setHighlightedIndex(0);
         }
         break;
       case 'Escape':
@@ -127,7 +129,10 @@ export default function AthleteSelector({
   }, [isOpen, filteredAthletes, highlightedIndex, handleSelectAthlete]);
 
   const displayValue = selectedAthlete && !isOpen ? selectedAthlete.name : searchTerm;
-  const highlightedId = highlightedIndex >= 0 ? `athlete-option-${filteredAthletes[highlightedIndex]?.id}` : undefined;
+  const highlightedAthlete = highlightedIndex >= 0 && highlightedIndex < filteredAthletes.length 
+    ? filteredAthletes[highlightedIndex] 
+    : null;
+  const highlightedId = highlightedAthlete ? `athlete-option-${highlightedAthlete.id}` : undefined;
 
   return (
     <div className={css.container} ref={containerRef}>
