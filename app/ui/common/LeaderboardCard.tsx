@@ -152,33 +152,33 @@ export default function LeaderboardCard({
     return teamMap;
   }, [chipDataSources?.athleteMetadata]);
 
-  // Render column headers
+  // Render column headers with proper accessibility
   const renderHeaders = () => {
     return columns.map((col, idx) => {
       switch (col.type) {
         case "rank":
           return (
-            <th key={idx} style={{ width: 42 }}>
+            <th key={idx} scope="col" style={{ width: 42 }} aria-label="Rank">
               #
             </th>
           );
         case "athlete":
-          return <th key={idx}>Athlete</th>;
+          return <th key={idx} scope="col">Athlete</th>;
         case "runs":
           return (
-            <th key={idx} style={TEXT_ALIGN_RIGHT}>
+            <th key={idx} scope="col" style={TEXT_ALIGN_RIGHT}>
               Runs
             </th>
           );
         case "distance":
           return (
-            <th key={idx} style={TEXT_ALIGN_RIGHT}>
+            <th key={idx} scope="col" style={TEXT_ALIGN_RIGHT} aria-label="Distance in kilometers">
               Km
             </th>
           );
         case "streak":
           return (
-            <th key={idx} style={TEXT_ALIGN_RIGHT}>
+            <th key={idx} scope="col" style={TEXT_ALIGN_RIGHT}>
               Streak
             </th>
           );
@@ -258,8 +258,14 @@ export default function LeaderboardCard({
       <div
         className={clsx(css.tableScroll, css.tableScrollFixed, "flexFill")}
         style={{ opacity: loading ? 0.7 : 1 }}
+        role="region"
+        aria-label={`${title} leaderboard table`}
+        tabIndex={0}
       >
-        <table className={css.table}>
+        <table className={css.table} aria-describedby={`leaderboard-desc-${title.replace(/\s+/g, '-').toLowerCase()}`}>
+          <caption className="visually-hidden" id={`leaderboard-desc-${title.replace(/\s+/g, '-').toLowerCase()}`}>
+            {title}: {subtitle}
+          </caption>
           <thead>
             <tr>{renderHeaders()}</tr>
           </thead>
