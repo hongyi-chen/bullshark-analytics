@@ -107,16 +107,17 @@ export default function AthleteSelector({
       case 'Escape':
         event.preventDefault();
         setIsOpen(false);
+        setSearchTerm('');
         setHighlightedIndex(-1);
         break;
       case 'Home':
-        if (filteredAthletes.length > 0) {
+        if (highlightedIndex >= 0 && filteredAthletes.length > 0) {
           event.preventDefault();
           setHighlightedIndex(0);
         }
         break;
       case 'End':
-        if (filteredAthletes.length > 0) {
+        if (highlightedIndex >= 0 && filteredAthletes.length > 0) {
           event.preventDefault();
           setHighlightedIndex(filteredAthletes.length - 1);
         }
@@ -126,6 +127,7 @@ export default function AthleteSelector({
 
   const displayValue = selectedAthlete && !isOpen ? selectedAthlete.name : searchTerm;
   const highlightedAthleteId = highlightedIndex >= 0 ? filteredAthletes[highlightedIndex]?.id : undefined;
+  const hasListbox = isOpen && filteredAthletes.length > 0;
 
   return (
     <div className={css.container} ref={containerRef}>
@@ -141,7 +143,7 @@ export default function AthleteSelector({
         role="combobox"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        aria-controls={listboxId}
+        aria-controls={hasListbox ? listboxId : undefined}
         aria-activedescendant={highlightedAthleteId ? `athlete-option-${highlightedAthleteId}` : undefined}
         aria-autocomplete="list"
         aria-label="Search and select an athlete"

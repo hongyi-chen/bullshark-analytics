@@ -24,13 +24,15 @@ export default function MainContent() {
   const ContentComponent = TAB_CONTENT[activeTab];
 
   return (
-    <main
-      id={`tabpanel-${activeTab}`}
-      role="tabpanel"
-      aria-labelledby={`tab-${activeTab}`}
-      tabIndex={0}
-    >
-      <ContentComponent />
+    <main>
+      <div
+        id={`tabpanel-${activeTab}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${activeTab}`}
+        tabIndex={0}
+      >
+        <ContentComponent />
+      </div>
     </main>
   );
 }

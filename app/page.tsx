@@ -1,7 +1,7 @@
 import Header from "./ui/common/Header";
 import Footer from "./ui/common/Footer";
 import MainContent from "./ui/common/MainContent";
-import ErrorBoundary from "./ui/common/ErrorBoundary";
+import MainContentErrorBoundary from "./ui/common/MainContentErrorBoundary";
 
 // Force dynamic rendering to ensure fresh data on each request
 // since the dashboard displays real-time activity data
@@ -16,9 +16,9 @@ export default function HomePage() {
       <div className="container">
         <Header />
         <div id="main-content">
-          <ErrorBoundary>
+          <MainContentErrorBoundary>
             <MainContent />
-          </ErrorBoundary>
+          </MainContentErrorBoundary>
         </div>
         <Footer />
       </div>
